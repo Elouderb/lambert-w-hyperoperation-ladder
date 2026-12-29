@@ -1,0 +1,109 @@
+% Section 8. Sources: lean/STATUS.md; lean/Hyperops/{LambertW,ConstructionA,Degeneracy}.lean;
+% lean/Hyperops/Char/*.lean; lean/Hyperops/Groups/{RankInverse,RankZero,RankLadder,IdentityCurve,
+% Strip34,Pentation,Q71,Q71Surface}.lean.
+\section{Formal verification}\label{sec:formal}
+
+The algebraic, characterization, rank-$0$, and order-theoretic cores of
+Sections~\ref{sec:prelim}--\ref{sec:strip45} have been formalized in Lean~4 \cite{lean4} against
+Mathlib \cite{mathlib2020} (pinned at \lean{v4.34.0-rc2}), in a package named \lean{Hyperops}.
+Table~\ref{tab:lean} maps each formalized component to its Lean module and declarations and
+records the exact scope of each formal statement; auxiliary lemmas inside those proofs are
+formalized as well but are not listed. Every declaration named in the table was checked with
+\lean{\#print axioms} and depends only on \lean{propext}, \lean{Classical.choice}, and
+\lean{Quot.sound}. No file listed in Table~\ref{tab:lean} contains a \lean{sorry}, and no listed
+result is proved modulo an unproved axiom. The modules under \lean{Hyperops.Groups} are
+standalone verified modules in \lean{lean/Hyperops/Groups/} (not yet imported into the root
+umbrella module \lean{Hyperops.lean}); the formalizations of the rank-flow no-go theorem,
+Bohr--Mollerup wobble selection, and deformed factorial (\lean{NoGo}, \lean{RankFlow},
+\lean{Wobble}, \lean{DeformedFactorial}) are documented in the companion paper
+\cite{louderback-paper2}.
+
+\begin{table}[H]
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.29\textwidth}p{0.40\textwidth}@{}}
+\toprule
+Informal result & Lean module \& declarations & Scope note \\
+\midrule
+Lambert $\W$ (principal branch) &
+\lean{LambertW}: \lean{lambertW}, \lean{lambertW\_spec}, \lean{lambertW\_strictMonoOn} &
+Built from scratch on $[0,\infty)$ by IVT, junk value $0$ below $0$; $\W_0$ on $[-1/e,0)$ and
+$\W_{-1}$ are not formalized \\
+Thm.~\ref{thm:closedforms}, Props.~\ref{prop:identity}, \ref{prop:recurrence},
+Thm.~\ref{thm:aplus} &
+\lean{ConstructionA}: \lean{Phi\_inv}, \lean{A}, \lean{M}, \lean{A\_comm}, \lean{A\_assoc},
+\lean{e}, \lean{e\_pos}, \lean{A\_e}, \lean{M\_one}, \lean{M\_succ}, \lean{a\_plus},
+\lean{C\_a\_plus} &
+$q\in(0,1)$ open; endpoint limits $q\to 0, 1$, the bound $\eq < 1$, the numerical value $\Om$,
+and $\aplus \to e^{1/e}$ are not formalized \\
+Lem.~\ref{lem:degeneracy}, Cor.~\ref{cor:twotwo} &
+\lean{Degeneracy} \& \lean{ConstructionA}: \lean{first\_strip\_degenerate},
+\lean{second\_strip\_degenerate}, \lean{two\_two\_four}, \lean{A\_two\_two}, \lean{M\_two\_two} &
+Generator-level degeneracy in \lean{Degeneracy}; lifted to operations on $q\in(0,1)$ via
+\lean{Phi\_injOn} in \lean{ConstructionA} \\
+Prop.~\ref{prop:rankinverse} (rank inverse) &
+\lean{Groups.RankInverse}: \lean{A\_rank\_inverse}, \lean{M\_rank\_inverse},
+\lean{A\_eq\_two\_ranks}, \lean{M\_eq\_two\_ranks} &
+Operation-level rational rank inverses and two-rank degeneracy collapse on $q\in(0,1)$ \\
+Thm.~\ref{thm:char} (characterization) &
+\lean{Char}: \lean{theorem4}, \lean{transport}, \lean{residual\_ne\_zero} &
+Assumes real-analyticity on all of $\Rpos$; the $[1,\infty)$-neighbourhood variant
+(Rem.~\ref{sec:char-rem-sharp}) and the counterexamples (Thms.~\ref{thm:cinf-fails},
+\ref{thm:analytic-fails}) are not formalized \\
+Prop.~\ref{prop:rank0-obstructions}, Thms.~\ref{thm:lse-forced}, \ref{thm:strip01},
+Rem.~\ref{rem:junction-r1} &
+\lean{Groups.RankZero} \& \lean{Groups.RankLadder}:
+\lean{no\_transport\_iterates\_affinely}, \lean{iterShift\_mul}, \lean{psi\_exp\_of\_log},
+\lean{lse\_hstar\_two\_two}, \lean{strip01\_degenerate}, \lean{strip01\_two\_two\_four},
+\lean{zer\_not\_assoc}, \lean{zer\_eq\_log}, \lean{goodstein\_forces\_diag},
+\lean{span\_pair\_inter} &
+\lean{psi\_exp\_of\_log} takes $f = h\ln$ directly (the Cauchy continuity step
+$f(bc) = f(b)+f(c) \Rightarrow f = h\ln$ is proved separately as \lean{NoGo.log\_of\_continuous});
+Thm.~\ref{thm:strip01}(iii) transfer is paper-only \\
+Prop.~\ref{prop:regime-map}(iii), Rem.~\ref{rem:strip34-open} &
+\lean{Groups.IdentityCurve} \& \lean{Groups.Strip34}: \lean{e\_eq\_iff}, \lean{M\_const},
+\lean{qminus\_iff}, \lean{rescale\_identity}, \lean{nonlin\_nonneg}, \lean{pencil\_unit\_modulus} &
+Window-edge equations and normal-form / unit-modulus lemmas only; Koenigs linearization,
+$O(1-q)$ convergence, concavity, and sign law of \S\ref{sec:strip34} are paper-only \\
+Thm.~\ref{thm:kbm34}, Prop.~\ref{prop:strip45-props}(iv) (convexity step) &
+\lean{Wobble}: \lean{periodic\_convexOn\_const} &
+Abstract lemma that a $1$-periodic function convex on an open interval of length $>1$ is
+constant \\
+Rem.~\ref{rem:strip45-trade}, Thm.~\ref{thm:unique-inflection} (cores) &
+\lean{Groups.Pentation}, \lean{Groups.Q71}, \lean{Groups.Q71Surface}:
+\lean{phi\_four\_eq\_two\_phi\_two}, \lean{rung\_four\_witness}, \lean{comp\_second\_neg},
+\lean{tail\_pos}, \lean{convex\_antitone\_comp\_concave}, \lean{eta\_second\_pos\_at\_zero},
+\lean{zero\_unique\_of\_upcrossing}, \lean{logderiv\_identities}, \lean{H3\_iff},
+\lean{convexOn\_iterate}, \lean{convexOn\_of\_tendsto} &
+Formalizes the chain-rule, telescoping, convexity-limit, up-crossing, and $s\ge -1$ cores;
+existence/analyticity of $\psi,\psi_5,V_a,g_a$ and the limit $\ell_g''(x+n)\to 0$ are proved
+analytically in \S\ref{sec:strip45} only \\
+\bottomrule
+\end{tabular}
+\caption{Formalized results in \lean{Hyperops} (Lean~4 / Mathlib \lean{v4.34.0-rc2}). All listed
+declarations are \lean{sorry}-free and depend only on \lean{propext}, \lean{Classical.choice},
+and \lean{Quot.sound}.}
+\label{tab:lean}
+\end{table}
+
+Three scope boundaries belong in the text rather than in the table. First, Mathlib at this pin
+has no Lambert $\W$, so the principal branch was constructed from scratch on $[0,\infty)$ in
+\lean{Hyperops/LambertW.lean}, which suffices for all closed forms of Section~\ref{sec:prelim}
+and the curve $\aplus$; the branch $\W_{-1}$ and $\W_0$ on $[-1/e,0)$ are absent, so the
+fixed-point formula of Proposition~\ref{prop:fixedpoint} and $\aminus$ of Theorem~\ref{thm:aminus}
+are not formalized. Second, none of the complex/parabolic dynamics of
+Appendix~\ref{sec:app-readingc} nor the Koenigs linearization and real-analytic existence
+theorems of Sections~\ref{sec:strip34} and~\ref{sec:strip45} are formalized in Lean: on
+Strips~$3\to 4$ and $4\to 5$, Lean verifies the algebraic identities, window-edge equations,
+and the self-contained order-theoretic/telescoping/up-crossing steps of
+Theorem~\ref{thm:unique-inflection}, while the analytic existence and convergence arguments are
+proved on paper.
+
+Third, the Lean proof of Step~4 of Theorem~\ref{thm:char} in \lean{Hyperops/Char/Residual.lean}
+differs slightly from the proof presented in Section~\ref{sec:char}: Section~\ref{sec:char} uses
+an explicit integral bound on $\int_a^c\widetilde\Phi'(u)\,du$ together with induction on the
+Laurent index $K$, whereas the Lean proof replaces the induction by Mathlib's order-of-vanishing
+factorization and replaces the integral by a single application of the mean value theorem in
+logarithmic coordinates $[\sigma, \sigma+\eta]$ (as recorded in the remark following
+Corollary~\ref{cor:constructionA-selected}), avoiding any second-derivative estimate.

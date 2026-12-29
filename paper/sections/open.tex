@@ -1,0 +1,71 @@
+% Section 9. Sources: theorems/reading_c_round2.md S5; theorems/third_strip.md;
+% theorems/third_strip_order.md; theorems/higher_strip_locus.md;
+% theorems/tetration_derivatives.md; ROUND5_FINDINGS.md Round 6.
+\section{Open problems}\label{sec:open}
+
+\begin{openproblem}[One strip under full analyticity]\label{openp:onestrip}\label{openp:readingC}
+Is the solution space of \eqref{eq:F1} among functions real-analytic on all of $\Rpos$
+exactly $\operatorname{span}\{x,\ln x\}$? In the disc coordinates of
+Section~\ref{sec:char}: let $D$ be holomorphic on $\disc$, real on $(-1,1)$, satisfy
+\eqref{eq:disc}, and extend holomorphically to a neighbourhood of $z=-1$ and along the ray
+$(-\infty,-1)$. Must $D \in \operatorname{span}\bigl\{\frac{2}{1-z},\
+\ln\frac{2}{1-z}\bigr\}$?
+\end{openproblem}
+
+This is the one form of the one-strip statement our counterexamples do not reach: by
+Proposition~\ref{prop:singular-at-one} and Remark~\ref{rem:singular-numerics}, the half-plane
+counterexamples appear singular at $x=1$, the point full analyticity adds. The obstruction is a
+Stokes phenomenon at the parabolic fixed point $z=1$ of $\zeta$: after subtracting the two known
+solutions, the residual extends across $z=1$ only if a cocycle obstruction vanishes, and that
+obstruction is not identically zero on cocycles holomorphic and real along the ray. What is missing
+is a theorem identifying which cocycles the disc actually produces; Appendix~\ref{sec:app-readingc}
+gives the reduction.
+
+\begin{openproblem}[The Kneser regime and the $q \to 0^+$ limit on Strip~$3\to 4$]\label{openp:rank3}
+Can $\Tq(a,h)$ be extended canonically as a real-analytic family across the parabolic curve
+$a = \aplus$ into the Kneser regime $a > \aplus$ (in particular to $a = 2$, where $2\,[r]\,2 = 4$
+is forced at integer heights), and does $\Tq(a,h) \to a^h$ pointwise as $q \to 0^+$ for every
+$a \in (0,1)$ and $h \in \R$?
+\end{openproblem}
+
+In Regime~(A), Theorem~\ref{thm:kbm34} selects $\Tq$ by convexity in the Koenigs coordinate and
+Theorem~\ref{thm:strip34-no-order} rules out finite-order convexity selection in natural
+coordinates. Beyond $\aplus$, $f_{q,a}$ has no real fixed point, so no real Koenigs coordinate
+exists; numerical adaptations of the Kneser--Paulsen--Cowgill construction
+\cite{kneser1950,kouznetsov2009,trappmann2011,paulsen2017} approach Kneser tetration linearly as
+$q \to 1^-$, while the pole of $1/\Phiq'$ at $x = -q/(1-q)$ introduces complex branch points for
+every $q < 1$. At the opposite endpoint $q \to 0^+$ (Remark~\ref{rem:strip34-open}(a)),
+$L(q) \to 0^+$ escapes every compact subset of $\Rpos$, so proving $\Tq(a,h) \to a^h$ at
+non-integer $h$ requires a $q$-uniform Koenigs estimate in the rescaled coordinates of
+\lean{Strip34.rescale\_identity}.
+
+\begin{openproblem}[Global monotonicity and sign laws on Strip~$3\to 4$]\label{openp:strip34-signs}
+Fix $q \in (0,1)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item Is $\partial_a\Tq(a,h) > 0$ for all $(q,a)$ in Regime~(A) and all real $h > 0$?
+  \item Does $z \mapsto \partial_q\Upsilon_q(z)$ change sign exactly once (from $+$ to $-$) on
+    $(0,L)$ for all $1 < a < \aplus$, closing the real-height velocity sign law
+    $\operatorname{sign}\partial_q\Tq(a,h) = \operatorname{sign}(\Tq(a,h)-a^h)$?
+  \item For which pairs $(q,a)$ with $\eq < a < 1$ is $\Tq(a,\cdot)$ globally convex on all of
+    $\R$ (i.e.\ $\inf_{y > L}\eta'(y) \ge 0$)?
+\end{enumerate}
+\end{openproblem}
+
+Part~(i) is proved for all integer heights $n \ge 1$, for $a$ near $1$, and computer-assisted at
+$15$ explicit deformed bases (Remark~\ref{rem:strip34-open}(d)), while part~(ii) is proved at all
+integer heights (Theorem~\ref{thm:strip34-signlaw}(iv)) and numerically verified at real heights.
+For part~(iii), Remark~\ref{rem:strip34-lower} shows that global convexity holds on a wide region
+but fails at $(q,a) = (0.99, 0.999)$ due to log-periodic oscillations of $\eta'$.
+
+\begin{openproblem}[Higher strips $5\to 6$ and beyond]\label{openp:higher-strips}
+Does the self-propagating Koenigs construction extend systematically to higher strips
+$T^{(k)}_q$ ($k \ge 5$) on $1 < a < \aplus$, how do the merger walls $a_k(q)$ approach $2$ as
+$k \to \infty$, and how does the piecewise-pencil Construction-A ladder compare analytically with
+smooth one-parameter conjugacy ladders such as the continuous base-$\sqrt{2}$ Bennett ladder?
+\end{openproblem}
+
+Preliminary computations on Strip~$5\to 6$ indicate an alternating parity structure of fixed
+points and merger walls converging toward $2$ from below (with $a\,[n]\,2$ decreasing, constant,
+or increasing in $n$ according as $a < 2$, $a = 2$, or $a > 2$), while a complete analytic theory
+for $k \ge 5$ remains open. Open problems concerning weaker wobble-selection axioms and the
+rank-flow obstruction at $r = 2$ are collected in the companion paper \cite{louderback-paper2}.
